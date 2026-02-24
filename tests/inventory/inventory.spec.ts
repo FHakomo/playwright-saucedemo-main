@@ -33,11 +33,6 @@ test("inventory: add 2 items to cart and check badge", async ({ CartPage, loginP
 });
 
 test("cart: 2 items, delete 1 in cart and check badge", async ({ CartPage, loginPage, inventoryPage, user }) => {
-    await loginPage.open();
-    await loginPage.login({
-        ...user,
-        password: user.password,
-    });
 
     await inventoryPage.expectOpened();
     await inventoryPage.addItem("Sauce Labs Bike Light");
