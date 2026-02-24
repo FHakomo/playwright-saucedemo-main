@@ -1,12 +1,8 @@
 import { test } from "../../src/fixtures/baseTest";
 
 test("inventory: add 1 item to cart and check badge", async ({ CartPage, loginPage, inventoryPage, user }) => {
-    await loginPage.open();
-    await loginPage.login({
-        ...user,
-        password: user.password,
-    });
 
+    await inventoryPage.open();
     await inventoryPage.expectOpened();
     await inventoryPage.addItem("Sauce Labs Backpack");
     await inventoryPage.expectCartBadge(1);
@@ -16,12 +12,8 @@ test("inventory: add 1 item to cart and check badge", async ({ CartPage, loginPa
 });
 
 test("inventory: add 2 items to cart and check badge", async ({ CartPage, loginPage, inventoryPage, user }) => {
-    await loginPage.open();
-    await loginPage.login({
-        ...user,
-        password: user.password,
-    });
 
+    await inventoryPage.open();
     await inventoryPage.expectOpened();
     await inventoryPage.addItem("Sauce Labs Backpack");
     await inventoryPage.addItem("Sauce Labs Bike Light");
@@ -34,6 +26,7 @@ test("inventory: add 2 items to cart and check badge", async ({ CartPage, loginP
 
 test("cart: 2 items, delete 1 in cart and check badge", async ({ CartPage, loginPage, inventoryPage, user }) => {
 
+    await inventoryPage.open();
     await inventoryPage.expectOpened();
     await inventoryPage.addItem("Sauce Labs Bike Light");
     await inventoryPage.addItem("Sauce Labs Backpack");
@@ -48,12 +41,8 @@ test("cart: 2 items, delete 1 in cart and check badge", async ({ CartPage, login
 });
 
 test("inventory: 2 items, delete 1 in inventory and check badge", async ({ CartPage, loginPage, inventoryPage, user }) => {
-    await loginPage.open();
-    await loginPage.login({
-        ...user,
-        password: user.password,
-    });
-
+    
+    await inventoryPage.open();
     await inventoryPage.expectOpened();
     await inventoryPage.addItem("Sauce Labs Backpack");
     await inventoryPage.addItem("Sauce Labs Bike Light");
@@ -68,12 +57,8 @@ test("inventory: 2 items, delete 1 in inventory and check badge", async ({ CartP
 });
 
 test("cart: 1 items, continue shopping and check badge", async ({ CartPage, loginPage, inventoryPage, user }) => {
-    await loginPage.open();
-    await loginPage.login({
-        ...user,
-        password: user.password,
-    });
-
+   
+    await inventoryPage.open();
     await inventoryPage.expectOpened();
     await inventoryPage.addItem("Sauce Labs Backpack");
     await inventoryPage.expectCartBadge(1);
@@ -86,12 +71,8 @@ test("cart: 1 items, continue shopping and check badge", async ({ CartPage, logi
 });
 
 test("inventory: 1 items delete and check badge", async ({ CartPage, loginPage, inventoryPage, user }) => {
-    await loginPage.open();
-    await loginPage.login({
-        ...user,
-        password: user.password,
-    });
 
+    await inventoryPage.open();
     await inventoryPage.expectOpened();
     await inventoryPage.addItem("Sauce Labs Backpack");
     await inventoryPage.expectCartBadge(1);
